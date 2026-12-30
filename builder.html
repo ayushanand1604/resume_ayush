@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="navy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Resume &amp; Bio-Data Builder</title>
+  <meta name="description" content="Live Resume and Bio-Data Builder with autosave, templates, photo upload, JSON export/import, and print-to-PDF." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="builder">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark js-brand-initial">H</span>
+        <span class="js-brand-name">Harsh</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul id="nav-links" class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="resume.html">Resume</a></li>
+          <li><a href="biodata.html">Bio-Data</a></li>
+          <li><a href="builder.html">Resume Builder</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode"></button>
+        <button id="menu-toggle" class="icon-btn menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-banner no-print">
+      <div class="container page-toolbar">
+        <div>
+          <h1 class="page-title">Resume &amp; Bio-Data Builder</h1>
+          <p class="page-subtitle">Edit live on the left — every change syncs automatically to Home, Resume, Bio-Data, and Contact.</p>
+        </div>
+
+        <div class="toolbar-actions">
+          <button type="button" id="export-json-btn" class="btn btn-secondary btn-sm">Export JSON</button>
+          <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+            Import JSON
+            <input id="import-json-input" type="file" accept="application/json" hidden />
+          </label>
+          <button type="button" class="btn btn-primary btn-sm js-print-btn">Print / Save PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="builder-layout">
+        <!-- Left Editor Panel -->
+        <aside class="builder-panel no-print" aria-label="Resume and Bio-Data editor">
+          <div class="builder-tabs" role="tablist">
+            <button type="button" class="builder-tab active" data-tab="profile">Profile</button>
+            <button type="button" class="builder-tab" data-tab="edu">Education</button>
+            <button type="button" class="builder-tab" data-tab="exp">Experience</button>
+            <button type="button" class="builder-tab" data-tab="proj">Projects</button>
+            <button type="button" class="builder-tab" data-tab="skills">Skills</button>
+            <button type="button" class="builder-tab" data-tab="bio">Bio-Data</button>
+          </div>
+
+          <div class="builder-body">
+            <!-- Profile Tab -->
+            <div id="tab-profile" class="tab-pane active">
+              <div class="form-grid">
+                <div class="photo-upload-box">
+                  <img id="b-photo-preview" src="assets/profile.jpg" alt="Profile preview" />
+                  <div style="flex:1;">
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                      <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+                        Change Photo
+                        <input id="b-photo-input" type="file" accept="image/*" hidden />
+                      </label>
+                      <button type="button" id="b-photo-reset" class="btn btn-ghost btn-sm">Reset</button>
+                    </div>
+                    <small style="color:var(--text-muted);display:block;margin-top:4px;">JPG/PNG, max 2 MB.</small>
+                  </div>
+                </div>
+
+                <div class="field"><label for="p-fullName">Full Name</label><input id="p-fullName" type="text" data-profile="fullName" /></div>
+                <div class="field"><label for="p-headline">Role / Headline</label><input id="p-headline" type="text" data-profile="headline" /></div>
+                <div class="form-row-2">
+                  <div class="field"><label for="p-email">Email</label><input id="p-email" type="email" data-profile="email" /></div>
+                  <div class="field"><label for="p-phone">Phone</label><input id="p-phone" type="tel" data-profile="phone" /></div>
+                </div>
+                <div class="form-row-2">
+                  <div class="field"><label for="p-location">City / Country</label><input id="p-location" type="text" data-profile="location" /></div>
+                  <div class="field"><label for="p-yearsLabel">Degree Label</label><input id="p-yearsLabel" type="text" data-profile="yearsLabel" placeholder="e.g. B.E. CSE" /></div>
+                </div>
+                <div class="field"><label for="p-availability">Availability Badge</label><input id="p-availability" type="text" data-profile="availability" /></div>
+                <div class="field"><label for="p-summary">Professional Summary</label><textarea id="p-summary" rows="3" data-profile="summary"></textarea></div>
+                <div class="field"><label for="p-github">GitHub URL</label><input id="p-github" type="url" data-profile="github" /></div>
+                <div class="field"><label for="p-linkedin">LinkedIn URL</label><input id="p-linkedin" type="url" data-profile="linkedin" /></div>
+                <div class="field"><label for="p-portfolio">Portfolio Website URL</label><input id="p-portfolio" type="url" data-profile="portfolio" /></div>
+              </div>
+            </div>
+
+            <!-- Education Tab -->
+            <div id="tab-edu" class="tab-pane">
+              <div id="edu-list" class="repeater-list"></div>
+              <button type="button" id="add-edu-btn" class="btn btn-secondary btn-sm" style="width:100%;">+ Add Education</button>
+            </div>
+
+            <!-- Experience Tab -->
+            <div id="tab-exp" class="tab-pane">
+              <div id="exp-list" class="repeater-list"></div>
+              <button type="button" id="add-exp-btn" class="btn btn-secondary btn-sm" style="width:100%;">+ Add Experience</button>
+            </div>
+
+            <!-- Projects Tab -->
+            <div id="tab-proj" class="tab-pane">
+              <div id="proj-list" class="repeater-list"></div>
+              <button type="button" id="add-proj-btn" class="btn btn-secondary btn-sm" style="width:100%;">+ Add Project</button>
+            </div>
+
+            <!-- Skills Tab -->
+            <div id="tab-skills" class="tab-pane">
+              <div id="skills-list" class="repeater-list"></div>
+              <button type="button" id="add-skill-btn" class="btn btn-secondary btn-sm" style="width:100%;margin-bottom:16px;">+ Add Skill</button>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="b-tools">Tools &amp; Platforms (comma-separated)</label>
+                  <input id="b-tools" type="text" placeholder="VS Code, Git, GitHub Pages..." />
+                </div>
+                <div class="field">
+                  <label for="b-certs">Certifications (one per line)</label>
+                  <textarea id="b-certs" rows="3"></textarea>
+                </div>
+                <div class="field">
+                  <label for="b-achievements">Achievements (one per line)</label>
+                  <textarea id="b-achievements" rows="3"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bio-Data Tab -->
+            <div id="tab-bio" class="tab-pane">
+              <div class="form-grid">
+                <div class="form-row-2">
+                  <div class="field"><label for="bd-father">Father's Name</label><input id="bd-father" type="text" data-biodata="fatherName" /></div>
+                  <div class="field"><label for="bd-mother">Mother's Name</label><input id="bd-mother" type="text" data-biodata="motherName" /></div>
+                </div>
+                <div class="form-row-2">
+                  <div class="field"><label for="bd-dob">Date of Birth</label><input id="bd-dob" type="text" data-biodata="dob" placeholder="DD Month YYYY" /></div>
+                  <div class="field"><label for="bd-gender">Gender</label><input id="bd-gender" type="text" data-biodata="gender" /></div>
+                </div>
+                <div class="form-row-2">
+                  <div class="field"><label for="bd-nationality">Nationality</label><input id="bd-nationality" type="text" data-biodata="nationality" /></div>
+                  <div class="field"><label for="bd-marital">Marital Status</label><input id="bd-marital" type="text" data-biodata="maritalStatus" /></div>
+                </div>
+                <div class="form-row-2">
+                  <div class="field"><label for="bd-blood">Blood Group</label><input id="bd-blood" type="text" data-biodata="bloodGroup" /></div>
+                  <div class="field"><label for="bd-religion">Religion (Optional)</label><input id="bd-religion" type="text" data-biodata="religion" /></div>
+                </div>
+                <div class="field"><label for="bd-languages">Languages Known</label><input id="bd-languages" type="text" data-biodata="languages" /></div>
+                <div class="field"><label for="bd-hobbies">Hobbies &amp; Interests</label><input id="bd-hobbies" type="text" data-biodata="hobbies" /></div>
+                <div class="field"><label for="bd-current">Current Address</label><textarea id="bd-current" rows="2" data-biodata="currentAddress"></textarea></div>
+                <div class="field"><label for="bd-permanent">Permanent Address</label><textarea id="bd-permanent" rows="2" data-biodata="permanentAddress"></textarea></div>
+                <div class="form-row-2">
+                  <div class="field"><label for="bd-place">Declaration Place</label><input id="bd-place" type="text" data-biodata="place" /></div>
+                  <div class="field"><label for="bd-date">Declaration Date</label><input id="bd-date" type="text" data-biodata="date" /></div>
+                </div>
+                <div class="field"><label for="bd-declaration">Declaration Text</label><textarea id="bd-declaration" rows="2" data-biodata="declaration"></textarea></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="builder-footer">
+            <span id="autosave-status" class="autosave-status">Ready</span>
+            <button type="button" id="reset-builder-btn" class="btn btn-danger btn-sm">Reset Defaults</button>
+          </div>
+        </aside>
+
+        <!-- Right Live Preview -->
+        <div>
+          <div class="preview-toolbar no-print">
+            <div class="segmented" role="group" aria-label="Preview mode">
+              <button type="button" class="js-preview-mode active" data-mode="resume">Resume Preview</button>
+              <button type="button" class="js-preview-mode" data-mode="biodata">Bio-Data Preview</button>
+            </div>
+
+            <div class="toolbar-actions">
+              <select id="b-template-select" class="btn btn-secondary btn-sm" aria-label="Resume template">
+                <option value="modern">Modern Split</option>
+                <option value="sidebar">Left Sidebar</option>
+                <option value="classic">Classic Single</option>
+              </select>
+              <div class="accent-picker" role="group" aria-label="Accent color">
+                <button type="button" class="accent-swatch swatch-navy" data-accent="navy" aria-label="Navy"></button>
+                <button type="button" class="accent-swatch swatch-emerald" data-accent="emerald" aria-label="Emerald"></button>
+                <button type="button" class="accent-swatch swatch-slate" data-accent="slate" aria-label="Slate"></button>
+                <button type="button" class="accent-swatch swatch-burgundy" data-accent="burgundy" aria-label="Burgundy"></button>
+              </div>
+            </div>
+          </div>
+
+          <div id="builder-preview" class="preview-scale"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© <span class="js-year">2026</span> <span class="js-brand-name">Harsh</span> · Interactive Resume Builder</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="resume.html">Resume</a>
+        <a href="biodata.html">Bio-Data</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/builder.js"></script>
+</body>
+</html>

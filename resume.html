@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="navy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume — Harsh</title>
+  <meta name="description" content="Printable, responsive professional resume with switchable templates and color themes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="resume">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <div class="demo-banner no-print" style="display:none;">
+    <div class="container">
+      <span>Showing editable placeholder details. Open the Builder to enter your real education, experience, and skills.</span>
+      <a href="builder.html">Edit Resume →</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark js-brand-initial">H</span>
+        <span class="js-brand-name">Harsh</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul id="nav-links" class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="resume.html">Resume</a></li>
+          <li><a href="biodata.html">Bio-Data</a></li>
+          <li><a href="builder.html">Resume Builder</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode"></button>
+        <button id="menu-toggle" class="icon-btn menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-banner no-print">
+      <div class="container page-toolbar">
+        <div>
+          <h1 class="page-title">Curriculum Vitae / Resume</h1>
+          <p class="page-subtitle">Switch templates, pick an accent color, or print directly to PDF.</p>
+        </div>
+
+        <div class="toolbar-actions">
+          <select id="template-select" class="btn btn-secondary btn-sm" aria-label="Select resume template">
+            <option value="modern">Modern Split</option>
+            <option value="sidebar">Left Sidebar</option>
+            <option value="classic">Classic Single</option>
+          </select>
+
+          <div class="accent-picker" role="group" aria-label="Accent color theme">
+            <button type="button" class="accent-swatch swatch-navy" data-accent="navy" aria-label="Navy accent" title="Navy"></button>
+            <button type="button" class="accent-swatch swatch-emerald" data-accent="emerald" aria-label="Emerald accent" title="Emerald"></button>
+            <button type="button" class="accent-swatch swatch-slate" data-accent="slate" aria-label="Slate accent" title="Slate"></button>
+            <button type="button" class="accent-swatch swatch-burgundy" data-accent="burgundy" aria-label="Burgundy accent" title="Burgundy"></button>
+          </div>
+
+          <a href="builder.html" class="btn btn-secondary btn-sm">Edit</a>
+          <button type="button" class="btn btn-primary btn-sm js-print-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+            Print / Save PDF
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="paper-wrap">
+      <div class="container">
+        <div id="resume-mount"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© <span class="js-year">2026</span> <span class="js-brand-name">Harsh</span> · Resume &amp; Bio-Data Website</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="biodata.html">Bio-Data</a>
+        <a href="builder.html">Builder</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <button id="scroll-top-btn" class="scroll-top-btn" type="button" aria-label="Scroll to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
