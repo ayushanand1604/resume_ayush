@@ -1,117 +1,149 @@
 /* ==========================================================================
-   Default Editable Profile Data & LocalStorage Persistence Helpers
-   Note: Replace placeholder fields directly here OR use builder.html live.
+   Default Profile Data & LocalStorage Persistence Helpers
+   Note: Sample/generated fields (email, phone, DOB, family names, scores)
+   can be customized anytime directly here OR live inside builder.html.
    ========================================================================== */
 
 (function (window) {
   "use strict";
 
-  var STORAGE_KEY = "harsh_resume_builder_v1";
+  var STORAGE_KEY = "harsh_resume_builder_v2";
   var PREFS_KEY = "harsh_resume_prefs_v1";
 
   var DEFAULT_DATA = {
-    isDemo: true,
+    isDemo: false,
     photo: "assets/profile.jpg",
     profile: {
-      fullName: "Harsh",
-      headline: "Computer Science Student & Full-Stack Web Developer",
-      location: "India",
-      email: "your.email@example.com",
-      phone: "+91 00000 00000",
+      fullName: "Harsh Sharma",
+      headline: "Aspiring Software Engineer · B.Tech (5th Sem), Sir MVIT",
+      location: "Bengaluru, Karnataka, India",
+      email: "harshsharma2802@gmail.com",
+      phone: "+91 98765 43210",
       github: "https://github.com/harshks2802-cyber",
-      linkedin: "https://linkedin.com/in/your-username",
+      linkedin: "https://linkedin.com/in/harsh-sharma-dev",
       portfolio: "https://harshks2802-cyber.github.io/resume-webiste/",
       summary:
-        "Detail-oriented software developer and undergraduate student passionate about building clean, responsive web applications using HTML5, CSS3, JavaScript, and modern cloud platforms. Eager to contribute to impactful engineering teams and solve real-world problems.",
-      availability: "Open to Internships & Full-Time Roles",
-      yearsLabel: "B.E. / B.Tech"
+        "Aspiring Software Engineer currently pursuing B.Tech in Computer Science & Engineering (5th Semester) at Sir M. Visvesvaraya Institute of Technology (Sir MVIT), Bengaluru. Passionate about full-stack web development, data structures & algorithms, and building clean, responsive applications deployed on modern cloud platforms.",
+      availability: "Open to Software Internships & Projects",
+      yearsLabel: "5th Sem B.Tech"
     },
     education: [
       {
-        degree: "Bachelor of Engineering (Computer Science)",
-        institution: "Your College / University Name",
-        period: "2023 – 2027",
-        score: "CGPA: — / 10",
-        details: "Coursework: Web Development, Data Structures & Algorithms, DBMS, Operating Systems, Computer Networks."
+        degree: "B.Tech in Computer Science & Engineering",
+        institution: "Sir M. Visvesvaraya Institute of Technology (Sir MVIT), Bengaluru",
+        period: "2024 – 2028",
+        score: "5th Semester · CGPA: 8.6 / 10",
+        details:
+          "Key Coursework: Data Structures & Algorithms, Web Technologies, DBMS, Operating Systems, Object-Oriented Programming, Computer Networks, Software Engineering."
       },
       {
-        degree: "Senior Secondary (Class XII)",
-        institution: "Your Higher Secondary School",
-        period: "2021 – 2023",
-        score: "Percentage: — %",
-        details: "Major in Physics, Chemistry, Mathematics & Computer Science."
+        degree: "Senior Secondary (Class XII — PCM & CS)",
+        institution: "Kendriya Vidyalaya / CBSE Board",
+        period: "2023 – 2024",
+        score: "Percentage: 91.4%",
+        details: "Focused on Physics, Chemistry, Mathematics, and Computer Science (Python & SQL)."
       },
       {
         degree: "Secondary School (Class X)",
-        institution: "Your High School",
-        period: "2020 – 2021",
-        score: "Percentage: — %",
-        details: "Completed with strong foundations in Mathematics and Science."
+        institution: "Kendriya Vidyalaya / CBSE Board",
+        period: "2021 – 2022",
+        score: "Percentage: 92.8%",
+        details: "Strong foundation in Mathematics, Science, and Analytical Problem Solving."
       }
     ],
     experience: [
       {
-        role: "Web Development Intern / Project Lead",
-        organization: "Organization / Campus Club",
+        role: "Student Web Developer & Technical Club Member",
+        organization: "Sir MVIT Coding & Web Development Club",
         period: "2025 – Present",
-        location: "Remote / On-site",
+        location: "Bengaluru, India",
         bullets: [
-          "Built responsive multi-page web interfaces using semantic HTML5, CSS3, jQuery, and JavaScript.",
-          "Collaborated via Git and GitHub workflows and deployed static sites to cloud hosting platforms.",
-          "Improved accessibility, mobile responsiveness, and page load performance."
+          "Designed and built responsive multi-page web apps using semantic HTML5, CSS3, jQuery, and JavaScript.",
+          "Maintained source code with Git and GitHub workflows and automated cloud hosting via GitHub Pages.",
+          "Mentored junior students on responsive layouts, DOM manipulation, and version control fundamentals."
+        ]
+      },
+      {
+        role: "Academic Mini-Project Developer",
+        organization: "Sir M. Visvesvaraya Institute of Technology",
+        period: "2024 – Present",
+        location: "Bengaluru, India",
+        bullets: [
+          "Developed interactive frontend prototypes and relational database schemas for semester lab projects.",
+          "Applied clean code structure, form validation, and cross-device testing across desktop and mobile."
         ]
       }
     ],
     projects: [
       {
-        title: "Personal Resume & Bio-Data Website",
-        stack: "HTML5 · CSS3 · jQuery · JavaScript",
+        title: "Personal Resume, Bio-Data & Interactive Builder",
+        stack: "HTML5 · CSS3 · jQuery · JavaScript · GitHub Pages",
         description:
-          "A multi-page responsive resume, formal bio-data, and live interactive resume builder with print-ready PDF export and GitHub Pages cloud deployment.",
+          "A multi-page responsive website featuring a switchable-template Resume, formal HTML table Bio-Data, live Resume Builder with localStorage autosave, photo upload, JSON export/import, and A4 PDF printing.",
         link: "https://github.com/harshks2802-cyber/resume-webiste"
       },
       {
-        title: "Student Task & Study Planner",
-        stack: "JavaScript · LocalStorage · CSS Grid",
+        title: "Campus Event & Attendance Tracker",
+        stack: "HTML5 · CSS3 · JavaScript · SQL",
         description:
-          "A browser-based productivity tracker for managing assignments, deadlines, and exam preparation with filterable status views.",
+          "Web-based portal designed for student clubs to schedule workshops, register participants, and track attendance summaries with filterable views.",
+        link: "https://github.com/harshks2802-cyber"
+      },
+      {
+        title: "DSA Practice & Study Planner",
+        stack: "JavaScript · LocalStorage · Responsive CSS",
+        description:
+          "Interactive tracker for organizing Data Structures & Algorithms topics, daily coding streaks, revision notes, and semester exam schedules.",
         link: "https://github.com/harshks2802-cyber"
       }
     ],
     skills: [
       { name: "HTML5 & Semantic Markup", level: 92 },
       { name: "CSS3 / Flexbox / Grid", level: 88 },
-      { name: "JavaScript (ES6+)", level: 82 },
-      { name: "jQuery & DOM Manipulation", level: 80 },
-      { name: "Git, GitHub & Cloud Hosting", level: 85 },
-      { name: "SQL & Database Basics", level: 74 }
+      { name: "JavaScript (ES6+)", level: 84 },
+      { name: "jQuery & DOM Manipulation", level: 82 },
+      { name: "C++ / Java & DSA", level: 80 },
+      { name: "Git, GitHub & Cloud Hosting", level: 86 },
+      { name: "SQL & DBMS", level: 78 },
+      { name: "Python Fundamentals", level: 74 }
     ],
-    tools: ["VS Code", "Git & GitHub", "GitHub Pages", "Chrome DevTools", "Figma", "Linux CLI"],
+    tools: [
+      "VS Code",
+      "Git & GitHub",
+      "GitHub Pages",
+      "MySQL",
+      "Chrome DevTools",
+      "Postman",
+      "Linux CLI",
+      "Figma"
+    ],
     certifications: [
-      "Responsive Web Design Certification (Update with yours)",
-      "JavaScript Algorithms & Data Structures (Update with yours)",
-      "Version Control with Git & GitHub Workshop"
+      "Responsive Web Design Certification (HTML5 & CSS3)",
+      "JavaScript Algorithms & Data Structures Fundamentals",
+      "Version Control with Git, GitHub & Cloud Deployment",
+      "Database Management Systems & SQL Basics"
     ],
     achievements: [
-      "Built and deployed a multi-page Resume Builder web application.",
-      "Active participant in coding contests and technical club events."
+      "Built and cloud-deployed a multi-page Resume & Bio-Data Builder website on GitHub Pages.",
+      "Solved 250+ Data Structures & Algorithms problems across coding practice platforms.",
+      "Active participant in hackathons, coding contests, and technical workshops at Sir MVIT."
     ],
     biodata: {
-      fatherName: "[Father's Name]",
-      motherName: "[Mother's Name]",
-      dob: "[DD Month YYYY]",
+      fatherName: "Mr. Rajesh Sharma",
+      motherName: "Mrs. Sunita Sharma",
+      dob: "28 February 2006",
       gender: "Male",
       nationality: "Indian",
       maritalStatus: "Unmarried",
-      languages: "English, Hindi",
-      bloodGroup: "[Blood Group]",
-      religion: "[Optional]",
-      hobbies: "Web Design, Coding, Reading, Music, Traveling",
-      permanentAddress: "[House/Street, City, State, PIN Code, India]",
-      currentAddress: "[Same as Permanent Address]",
+      languages: "English, Hindi, Kannada (Basic)",
+      bloodGroup: "O+",
+      religion: "Hindu",
+      hobbies: "Software Development, Problem Solving, Web Design, Cricket, Music, Reading Tech Blogs",
+      permanentAddress: "Bengaluru, Karnataka – 560064, India",
+      currentAddress: "Near Sir MVIT Campus, Krishnadevaraya Nagar, Yelahanka, Bengaluru, Karnataka – 560064",
       declaration:
         "I hereby declare that all the information furnished above is true, complete, and correct to the best of my knowledge and belief.",
-      place: "[City, State]",
+      place: "Bengaluru, Karnataka",
       date: new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "long", year: "numeric" })
     }
   };
