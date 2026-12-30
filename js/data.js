@@ -18,9 +18,9 @@
       location: "India",
       email: "your.email@example.com",
       phone: "+91 00000 00000",
-      github: "https://github.com/your-username",
+      github: "https://github.com/harshks2802-cyber",
       linkedin: "https://linkedin.com/in/your-username",
-      portfolio: "https://your-username.github.io",
+      portfolio: "https://harshks2802-cyber.github.io/resume-webiste/",
       summary:
         "Detail-oriented software developer and undergraduate student passionate about building clean, responsive web applications using HTML5, CSS3, JavaScript, and modern cloud platforms. Eager to contribute to impactful engineering teams and solve real-world problems.",
       availability: "Open to Internships & Full-Time Roles",
@@ -68,14 +68,14 @@
         stack: "HTML5 · CSS3 · jQuery · JavaScript",
         description:
           "A multi-page responsive resume, formal bio-data, and live interactive resume builder with print-ready PDF export and GitHub Pages cloud deployment.",
-        link: "https://github.com/your-username"
+        link: "https://github.com/harshks2802-cyber/resume-webiste"
       },
       {
         title: "Student Task & Study Planner",
         stack: "JavaScript · LocalStorage · CSS Grid",
         description:
           "A browser-based productivity tracker for managing assignments, deadlines, and exam preparation with filterable status views.",
-        link: "https://github.com/your-username"
+        link: "https://github.com/harshks2802-cyber"
       }
     ],
     skills: [
