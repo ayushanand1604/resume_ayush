@@ -7,7 +7,7 @@
 (function (window) {
   "use strict";
 
-  var STORAGE_KEY = "harsh_resume_builder_v2";
+  var STORAGE_KEY = "harsh_resume_builder_v3";
   var PREFS_KEY = "harsh_resume_prefs_v2";
 
   var DEFAULT_DATA = {
@@ -16,7 +16,7 @@
     splineUrl: "",
     splineRefUrl: "https://app.spline.design/community/file/a38eafa0-2fa5-4630-983f-6940475adf5e",
     profile: {
-      fullName: "Harsh Sharma",
+      fullName: "Harsh Kumar Sharma",
       headline: "Aspiring Software Engineer · B.Tech (5th Sem), Sir MVIT",
       location: "Bengaluru, Karnataka, India",
       email: "harshsharma2802@gmail.com",
