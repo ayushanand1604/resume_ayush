@@ -48,6 +48,8 @@
 
   <main id="main-content">
     <section class="hero">
+      <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div id="spline-embed-slot" class="spline-embed-slot" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div>
           <span class="badge">
@@ -55,13 +57,16 @@
             <span class="js-hero-availability">Open to Software Internships &amp; Projects</span>
           </span>
           <h1 class="hero-title">Hello, I'm <span class="js-hero-name">Harsh Sharma</span>.</h1>
-          <p class="hero-role js-hero-role">Aspiring Software Engineer · B.Tech (5th Sem), Sir MVIT</p>
+          <p class="hero-role typewriter-wrap">
+            <span id="hero-typewriter" class="js-hero-role">Aspiring Software Engineer</span>
+            <span class="typewriter-cursor" aria-hidden="true"></span>
+          </p>
           <p class="hero-summary js-hero-summary">
             Aspiring Software Engineer currently pursuing B.Tech in Computer Science &amp; Engineering (5th Semester) at Sir M. Visvesvaraya Institute of Technology (Sir MVIT), Bengaluru.
           </p>
 
           <div class="hero-cta">
-            <a href="resume.html" class="btn btn-primary btn-lg">View Resume →</a>
+            <a href="resume.html" class="btn btn-primary btn-glow btn-lg">View Resume →</a>
             <a href="biodata.html" class="btn btn-secondary btn-lg">View Bio-Data</a>
             <a href="builder.html" class="btn btn-ghost btn-lg">Customize in Builder</a>
           </div>
@@ -76,20 +81,32 @@
               <a class="js-hero-email" href="mailto:harshsharma2802@gmail.com">harshsharma2802@gmail.com</a>
             </span>
           </div>
+
+          <div class="motion-hint">
+            <span>Interactive 3D canvas active · Move cursor to explore</span>
+            <a href="https://app.spline.design/community/file/a38eafa0-2fa5-4630-983f-6940475adf5e" target="_blank" rel="noopener">Spline 3D Ref ↗</a>
+          </div>
         </div>
 
-        <aside class="portrait-card">
-          <div class="portrait-frame">
-            <img class="js-hero-photo" src="assets/profile.jpg" alt="Portrait of Harsh Sharma" />
-          </div>
-          <div class="portrait-caption">
-            <div>
-              <strong class="js-brand-name">Harsh Sharma</strong>
-              <span>Resume &amp; Bio-Data Portfolio</span>
+        <div class="portrait-stage">
+          <div class="portrait-glow" aria-hidden="true"></div>
+          <div class="float-chip float-chip-1"><span class="chip-dot"></span>B.Tech · 5th Sem</div>
+          <div class="float-chip float-chip-2"><span class="chip-dot"></span>Sir MVIT, Bengaluru</div>
+          <div class="float-chip float-chip-3"><span class="chip-dot"></span>HTML · CSS · JS</div>
+
+          <aside class="portrait-card js-tilt">
+            <div class="portrait-frame">
+              <img class="js-hero-photo" src="assets/profile.jpg" alt="Portrait of Harsh Sharma" />
             </div>
-            <span class="status-dot" title="Available"></span>
-          </div>
-        </aside>
+            <div class="portrait-caption">
+              <div>
+                <strong class="js-brand-name">Harsh Sharma</strong>
+                <span>Resume &amp; Bio-Data Portfolio</span>
+              </div>
+              <span class="status-dot" title="Available"></span>
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
 
@@ -209,5 +226,6 @@
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/motion.js"></script>
 </body>
 </html>

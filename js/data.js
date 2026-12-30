@@ -8,11 +8,13 @@
   "use strict";
 
   var STORAGE_KEY = "harsh_resume_builder_v2";
-  var PREFS_KEY = "harsh_resume_prefs_v1";
+  var PREFS_KEY = "harsh_resume_prefs_v2";
 
   var DEFAULT_DATA = {
     isDemo: false,
     photo: "assets/profile.jpg",
+    splineUrl: "",
+    splineRefUrl: "https://app.spline.design/community/file/a38eafa0-2fa5-4630-983f-6940475adf5e",
     profile: {
       fullName: "Harsh Sharma",
       headline: "Aspiring Software Engineer · B.Tech (5th Sem), Sir MVIT",
@@ -151,7 +153,7 @@
   var DEFAULT_PREFS = {
     theme: "light",
     accent: "navy",
-    template: "modern"
+    template: "aurora"
   };
 
   function deepClone(obj) {

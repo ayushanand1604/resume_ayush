@@ -5,7 +5,7 @@ A modern, responsive multi-page website containing a **Professional Resume**, **
 ## Pages
 
 - **`index.html`** — Landing page with profile portrait, availability badge, highlights, quick navigation cards, skills snapshot, and featured projects.
-- **`resume.html`** — Full printable resume with **3 switchable templates** (*Modern Split*, *Left Sidebar*, *Classic Single*), **4 accent color themes**, animated jQuery skill bars, and dedicated `@media print` A4 PDF layout.
+- **`resume.html`** — Full printable resume with **4 switchable templates** (*Aurora Glass (Animated)*, *Modern Split*, *Left Sidebar*, *Classic Single*), **4 accent color themes**, animated jQuery skill bars, and dedicated `@media print` A4 PDF layout.
 - **`biodata.html`** — Formal bio-data formatted with semantic HTML `<table>` elements (Personal Information, Family Background, Educational Qualifications, Contact & Address Details, and Declaration with signature block).
 - **`builder.html`** — Live interactive Resume & Bio-Data Builder with tabbed editing, dynamic add/remove sections (Education, Experience, Projects, Skills), profile photo upload, real-time side-by-side preview, `localStorage` autosave across all pages, JSON Export/Import backup, and Print/PDF export.
 - **`contact.html`** — Contact details, jQuery-validated inquiry form with character counter, `mailto:` handoff, and one-click `.vcf` vCard download.
@@ -35,6 +35,7 @@ A modern, responsive multi-page website containing a **Professional Resume**, **
 ├── js/
 │   ├── data.js
 │   ├── main.js
+│   ├── motion.js
 │   └── builder.js
 ├── .github/
 │   └── workflows/

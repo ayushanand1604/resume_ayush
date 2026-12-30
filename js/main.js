@@ -50,9 +50,11 @@
     }
     var $resumePaper = $("#resume-paper");
     if ($resumePaper.length) {
-      $resumePaper.removeClass("template-modern template-classic template-sidebar").addClass("template-" + (p.template || "modern"));
+      $resumePaper
+        .removeClass("template-modern template-classic template-sidebar template-aurora")
+        .addClass("template-" + (p.template || "aurora"));
       var $tplSel = $("#template-select");
-      if ($tplSel.length) $tplSel.val(p.template || "modern");
+      if ($tplSel.length) $tplSel.val(p.template || "aurora");
     }
   }
 
@@ -325,7 +327,9 @@
   function hydrateHome(data) {
     var p = data.profile || {};
     $(".js-hero-name").text(p.fullName);
-    $(".js-hero-role").text(p.headline);
+    if (!$("#hero-typewriter").length) {
+      $(".js-hero-role").text(p.headline);
+    }
     $(".js-hero-summary").text(p.summary);
     $(".js-hero-location").text(p.location);
     $(".js-hero-email").text(p.email).attr("href", "mailto:" + p.email);
