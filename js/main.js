@@ -15,6 +15,7 @@
     map: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
     github: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>',
     linkedin: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>',
+    leetcode: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
     globe: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>',
     sun: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
     moon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>'
@@ -74,10 +75,13 @@
       contacts.push('<span class="contact-item">' + ICONS.map + '<span>' + esc(p.location) + "</span></span>");
     }
     if (p.github) {
-      contacts.push('<a class="contact-item" href="' + esc(Store.safeUrl(p.github)) + '" target="_blank" rel="noopener">' + ICONS.github + '<span>' + esc(Store.shortUrl(p.github)) + "</span></a>");
+      contacts.push('<a class="contact-item" href="' + esc(Store.safeUrl(p.github)) + '">' + ICONS.github + '<span>' + esc(Store.shortUrl(p.github)) + "</span></a>");
     }
     if (p.linkedin) {
-      contacts.push('<a class="contact-item" href="' + esc(Store.safeUrl(p.linkedin)) + '" target="_blank" rel="noopener">' + ICONS.linkedin + '<span>' + esc(Store.shortUrl(p.linkedin)) + "</span></a>");
+      contacts.push('<a class="contact-item" href="' + esc(Store.safeUrl(p.linkedin)) + '">' + ICONS.linkedin + '<span>' + esc(Store.shortUrl(p.linkedin)) + "</span></a>");
+    }
+    if (p.leetcode) {
+      contacts.push('<a class="contact-item" href="' + esc(Store.safeUrl(p.leetcode)) + '">' + ICONS.leetcode + '<span>' + esc(Store.shortUrl(p.leetcode)) + "</span></a>");
     }
     if (p.portfolio) {
       contacts.push('<a class="contact-item" href="' + esc(Store.safeUrl(p.portfolio)) + '" target="_blank" rel="noopener">' + ICONS.globe + '<span>' + esc(Store.shortUrl(p.portfolio)) + "</span></a>");
@@ -278,8 +282,9 @@
       "<tr><th>Mobile Number</th><td>" + esc(p.phone) + "</td></tr>" +
       "<tr><th>Current Address</th><td>" + esc(b.currentAddress) + "</td></tr>" +
       "<tr><th>Permanent Address</th><td>" + esc(b.permanentAddress) + "</td></tr>" +
-      (p.github ? '<tr><th>GitHub</th><td><a href="' + esc(Store.safeUrl(p.github)) + '" target="_blank" rel="noopener">' + esc(p.github) + "</a></td></tr>" : "") +
-      (p.linkedin ? '<tr><th>LinkedIn</th><td><a href="' + esc(Store.safeUrl(p.linkedin)) + '" target="_blank" rel="noopener">' + esc(p.linkedin) + "</a></td></tr>" : "") +
+      (p.github ? '<tr><th>GitHub</th><td><a href="' + esc(Store.safeUrl(p.github)) + '">' + esc(p.github) + "</a></td></tr>" : "") +
+      (p.linkedin ? '<tr><th>LinkedIn</th><td><a href="' + esc(Store.safeUrl(p.linkedin)) + '">' + esc(p.linkedin) + "</a></td></tr>" : "") +
+      (p.leetcode ? '<tr><th>LeetCode</th><td><a href="' + esc(Store.safeUrl(p.leetcode)) + '">' + esc(p.leetcode) + "</a></td></tr>" : "") +
       "</tbody></table></div>" +
       "</section>" +
       '<section class="declaration-box">' +
@@ -312,8 +317,8 @@
   }
 
   function hydrateBrand(data) {
-    var name = (data.profile && data.profile.fullName) || "Harsh";
-    var initial = name.trim().charAt(0).toUpperCase() || "H";
+    var name = (data.profile && data.profile.fullName) || "AYUSH ANAND";
+    var initial = name.trim().charAt(0).toUpperCase() || "A";
     $(".js-brand-name").text(name);
     $(".js-brand-initial").text(initial);
     $(".js-year").text(new Date().getFullYear());
@@ -387,6 +392,7 @@
     $(".js-contact-location").text(b.currentAddress || p.location);
     $(".js-contact-github").text(Store.shortUrl(p.github) || "GitHub Profile").attr("href", Store.safeUrl(p.github));
     $(".js-contact-linkedin").text(Store.shortUrl(p.linkedin) || "LinkedIn Profile").attr("href", Store.safeUrl(p.linkedin));
+    $(".js-contact-leetcode").text(Store.shortUrl(p.leetcode) || "LeetCode Profile").attr("href", Store.safeUrl(p.leetcode));
   }
 
   function downloadVCard(data) {
@@ -394,7 +400,7 @@
     var vcard = [
       "BEGIN:VCARD",
       "VERSION:3.0",
-      "FN:" + (p.fullName || "Harsh"),
+      "FN:" + (p.fullName || "AYUSH ANAND"),
       "TITLE:" + (p.headline || ""),
       "EMAIL:" + (p.email || ""),
       "TEL:" + (p.phone || ""),

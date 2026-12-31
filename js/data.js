@@ -7,8 +7,8 @@
 (function (window) {
   "use strict";
 
-  var STORAGE_KEY = "harsh_resume_builder_v3";
-  var PREFS_KEY = "harsh_resume_prefs_v2";
+  var STORAGE_KEY = "ayush_resume_builder_v1";
+  var PREFS_KEY = "ayush_resume_prefs_v1";
 
   var DEFAULT_DATA = {
     isDemo: false,
@@ -16,14 +16,15 @@
     splineUrl: "",
     splineRefUrl: "https://app.spline.design/community/file/a38eafa0-2fa5-4630-983f-6940475adf5e",
     profile: {
-      fullName: "Harsh Kumar Sharma",
+      fullName: "AYUSH ANAND",
       headline: "Aspiring Software Engineer · B.Tech (5th Sem), Sir MVIT",
       location: "Bengaluru, Karnataka, India",
       email: "harshsharma2802@gmail.com",
       phone: "+91 98765 43210",
-      github: "https://github.com/harshks2802-cyber",
-      linkedin: "https://linkedin.com/in/harsh-sharma-dev",
-      portfolio: "https://harshks2802-cyber.github.io/resume-webiste/",
+      github: "https://github.com/ayushanand1604",
+      linkedin: "https://www.linkedin.com/in/ayush-anand-a8235a381",
+      leetcode: "https://leetcode.com/u/activeuser_321/",
+      portfolio: "https://ayushanand1604.github.io/resume_ayush/",
       summary:
         "Aspiring Software Engineer currently pursuing B.Tech in Computer Science & Engineering (5th Semester) at Sir M. Visvesvaraya Institute of Technology (Sir MVIT), Bengaluru. Passionate about full-stack web development, data structures & algorithms, and building clean, responsive applications deployed on modern cloud platforms.",
       availability: "Open to Software Internships & Projects",
@@ -82,21 +83,21 @@
         stack: "HTML5 · CSS3 · jQuery · JavaScript · GitHub Pages",
         description:
           "A multi-page responsive website featuring a switchable-template Resume, formal HTML table Bio-Data, live Resume Builder with localStorage autosave, photo upload, JSON export/import, and A4 PDF printing.",
-        link: "https://github.com/harshks2802-cyber/resume-webiste"
+        link: "https://github.com/ayushanand1604/resume_ayush"
       },
       {
         title: "Campus Event & Attendance Tracker",
         stack: "HTML5 · CSS3 · JavaScript · SQL",
         description:
           "Web-based portal designed for student clubs to schedule workshops, register participants, and track attendance summaries with filterable views.",
-        link: "https://github.com/harshks2802-cyber"
+        link: "https://github.com/ayushanand1604"
       },
       {
         title: "DSA Practice & Study Planner",
         stack: "JavaScript · LocalStorage · Responsive CSS",
         description:
           "Interactive tracker for organizing Data Structures & Algorithms topics, daily coding streaks, revision notes, and semester exam schedules.",
-        link: "https://github.com/harshks2802-cyber"
+        link: "https://github.com/ayushanand1604"
       }
     ],
     skills: [
@@ -131,8 +132,8 @@
       "Active participant in hackathons, coding contests, and technical workshops at Sir MVIT."
     ],
     biodata: {
-      fatherName: "Mr. Rajesh Sharma",
-      motherName: "Mrs. Sunita Sharma",
+      fatherName: "Anil Kumar Singh",
+      motherName: "Anita Singh",
       dob: "28 February 2006",
       gender: "Male",
       nationality: "Indian",
