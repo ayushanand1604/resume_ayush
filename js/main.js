@@ -487,27 +487,25 @@
         return;
       }
 
-      var data = Store.loadData();
-      var recipient = (data.profile && data.profile.email) || "";
+      var recipient = "ayushanand1604@gmail.com";
       var $btn = $form.find('button[type="submit"]');
       $btn.prop("disabled", true).text("Sending...");
 
       setTimeout(function () {
         $btn.prop("disabled", false).text("Send Message");
         $("#contact-success").slideDown(220);
-        if (recipient && recipient.indexOf("example.com") === -1) {
-          var mailto =
-            "mailto:" +
-            encodeURIComponent(recipient) +
-            "?subject=" +
-            encodeURIComponent(subject + " — from " + name) +
-            "&body=" +
-            encodeURIComponent(message + "\n\nReply to: " + email);
-          $("#mailto-fallback").attr("href", mailto).show();
-        }
+        var mailto =
+          "mailto:" +
+          encodeURIComponent(recipient) +
+          "?subject=" +
+          encodeURIComponent(subject + " — from " + name) +
+          "&body=" +
+          encodeURIComponent(message + "\n\nReply to: " + email);
+        $("#mailto-fallback").attr("href", mailto).show();
+        window.location.href = mailto;
         $form[0].reset();
         $("#msg-count").text("0 / 600");
-        showToast("Message validated! Ready to send.", "success");
+        showToast("Opening your email app to send to " + recipient, "success");
       }, 450);
     });
   }

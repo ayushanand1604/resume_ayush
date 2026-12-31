@@ -19,7 +19,7 @@
       fullName: "AYUSH ANAND",
       headline: "Aspiring Software Engineer · B.Tech (5th Sem), Sir MVIT",
       location: "Bengaluru, Karnataka, India",
-      email: "harshsharma2802@gmail.com",
+      email: "ayushanand2202@gmail.com",
       phone: "+91 98765 43210",
       github: "https://github.com/ayushanand1604",
       linkedin: "https://www.linkedin.com/in/ayush-anand-a8235a381",
@@ -184,7 +184,11 @@
     try {
       var raw = window.localStorage.getItem(STORAGE_KEY);
       if (!raw) return deepClone(DEFAULT_DATA);
-      return mergeObjects(DEFAULT_DATA, JSON.parse(raw));
+      var merged = mergeObjects(DEFAULT_DATA, JSON.parse(raw));
+      if (merged.profile && merged.profile.email === "harshsharma2802@gmail.com") {
+        merged.profile.email = DEFAULT_DATA.profile.email;
+      }
+      return merged;
     } catch (e) {
       return deepClone(DEFAULT_DATA);
     }
