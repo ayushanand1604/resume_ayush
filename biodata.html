@@ -2,7 +2,9 @@
 <html lang="en" data-theme="light" data-accent="navy">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>Bio-Data — AYUSH ANAND</title>
   <meta name="description" content="Formal bio-data of AYUSH ANAND presented using semantic HTML tables, CSS styling, and print-ready PDF export." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -38,6 +40,7 @@
       </nav>
 
       <div class="nav-actions">
+        <button id="view-mode-toggle" class="icon-btn view-mode-btn" type="button" aria-label="Toggle desktop or mobile view"></button>
         <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode"></button>
         <button id="menu-toggle" class="icon-btn menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>

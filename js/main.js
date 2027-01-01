@@ -18,8 +18,79 @@
     leetcode: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
     globe: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>',
     sun: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
-    moon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>'
+    moon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+    desktop: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>',
+    mobile: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>'
   };
+
+  function detectOSAndDevice() {
+    var ua = (navigator.userAgent || "").toLowerCase();
+    var platform = (navigator.platform || "").toLowerCase();
+    var touchPoints = navigator.maxTouchPoints || 0;
+
+    var isIPadOS = platform === "macintel" && touchPoints > 1;
+    var isIOS = /iphone|ipad|ipod/.test(ua) || isIPadOS;
+    var isAndroid = /android/.test(ua);
+    var isMobileUA = isIOS || isAndroid || /webos|blackberry|iemobile|opera mini|mobile/.test(ua);
+
+    if (isIOS) {
+      return { os: "ios", label: "iOS", autoDevice: "mobile" };
+    }
+    if (isAndroid || isMobileUA) {
+      return { os: isAndroid ? "android" : "mobile", label: isAndroid ? "Android" : "Mobile", autoDevice: "mobile" };
+    }
+    if (/win/.test(platform) || /windows/.test(ua)) {
+      return { os: "windows", label: "Windows", autoDevice: "desktop" };
+    }
+    if (/mac/.test(platform) || /macintosh|mac os x/.test(ua)) {
+      return { os: "mac", label: "Mac", autoDevice: "desktop" };
+    }
+    var narrow = (window.innerWidth || document.documentElement.clientWidth || 1200) <= 768;
+    return { os: "pc", label: "PC", autoDevice: narrow ? "mobile" : "desktop" };
+  }
+
+  function applyViewMode(prefs) {
+    var p = prefs || Store.loadPrefs();
+    var mode = p.viewMode || "auto";
+    var detected = detectOSAndDevice();
+    var effectiveDevice = mode === "desktop" || mode === "mobile" ? mode : detected.autoDevice;
+
+    $("html")
+      .attr("data-os", detected.os)
+      .attr("data-device", effectiveDevice)
+      .attr("data-view-mode", mode);
+
+    // Adjust viewport meta when Desktop mode is forced on mobile/iOS, or restore responsive fit
+    var viewportMeta = document.querySelector('meta[name="viewport"]');
+    if (viewportMeta) {
+      if (effectiveDevice === "desktop" && detected.autoDevice === "mobile") {
+        viewportMeta.setAttribute("content", "width=1180, viewport-fit=cover");
+      } else {
+        viewportMeta.setAttribute("content", "width=device-width, initial-scale=1.0, viewport-fit=cover");
+      }
+    }
+
+    var $viewBtn = $("#view-mode-toggle");
+    if ($viewBtn.length) {
+      var icon = effectiveDevice === "mobile" ? ICONS.mobile : ICONS.desktop;
+      var text =
+        mode === "auto"
+          ? "Auto · " + (effectiveDevice === "mobile" ? "Mobile" : "Desktop")
+          : effectiveDevice === "mobile"
+            ? "Mobile"
+            : "Desktop";
+      var titleText =
+        "Detected OS: " +
+        detected.label +
+        " | Active layout: " +
+        (effectiveDevice === "mobile" ? "Mobile / iOS fit" : "Desktop size") +
+        " (click to switch Auto / Desktop / Mobile)";
+      $viewBtn
+        .html(icon + '<span class="view-mode-label">' + text + "</span>")
+        .attr("title", titleText)
+        .attr("aria-label", titleText);
+    }
+  }
 
   function showToast(message, type) {
     var $toast = $("#app-toast");
@@ -42,6 +113,7 @@
   function applyPrefs(prefs) {
     var p = prefs || Store.loadPrefs();
     $("html").attr("data-theme", p.theme).attr("data-accent", p.accent);
+    applyViewMode(p);
     $(".accent-swatch").removeClass("active");
     $('.accent-swatch[data-accent="' + p.accent + '"]').addClass("active");
     var $themeBtn = $("#theme-toggle");
@@ -556,6 +628,25 @@
       current.theme = current.theme === "dark" ? "light" : "dark";
       Store.savePrefs(current);
       applyPrefs(current);
+    });
+
+    // Device / View Mode toggle (Auto -> Desktop -> Mobile)
+    $("#view-mode-toggle").on("click", function () {
+      var current = Store.loadPrefs();
+      var order = ["auto", "desktop", "mobile"];
+      var idx = order.indexOf(current.viewMode || "auto");
+      var next = order[(idx + 1) % order.length];
+      current.viewMode = next;
+      Store.savePrefs(current);
+      applyPrefs(current);
+      var detected = detectOSAndDevice();
+      var msg =
+        next === "auto"
+          ? "Auto mode (" + detected.label + " → " + (detected.autoDevice === "mobile" ? "Mobile fit" : "Desktop size") + ")"
+          : next === "desktop"
+            ? "Desktop view enabled (Windows / Mac size)"
+            : "Mobile view enabled (iOS / Phone fit)";
+      showToast(msg, "success");
     });
 
     // Accent swatches

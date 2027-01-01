@@ -154,7 +154,8 @@
   var DEFAULT_PREFS = {
     theme: "light",
     accent: "navy",
-    template: "aurora"
+    template: "aurora",
+    viewMode: "auto"
   };
 
   function deepClone(obj) {

@@ -124,6 +124,8 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
 }
 
 body {
@@ -136,6 +138,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow-x: hidden;
   transition: background var(--transition), color var(--transition);
 }
 
@@ -297,6 +300,32 @@ main {
   border-color: var(--border-strong);
   color: var(--text);
   background: var(--surface-subtle);
+}
+
+.view-mode-btn {
+  width: auto;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.view-mode-label {
+  line-height: 1;
+}
+
+@media (max-width: 480px) {
+  .view-mode-label {
+    display: none;
+  }
+  .view-mode-btn {
+    width: 38px;
+    padding: 0;
+    justify-content: center;
+  }
 }
 
 .menu-toggle {
@@ -2004,6 +2033,156 @@ input[type="range"] {
 /* ==========================================================================
    Print / Save as PDF Styles
    ========================================================================== */
+/* ==========================================================================
+   OS & Device Size Adaptation (Windows/Mac Desktop vs iOS/Mobile Fit)
+   ========================================================================== */
+html[data-os="ios"] .site-header,
+html[data-os="ios"] main {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+html[data-os="ios"] .site-footer {
+  padding-bottom: calc(28px + env(safe-area-inset-bottom));
+}
+
+html[data-view-mode="desktop"] body {
+  min-width: 1024px;
+}
+
+html[data-device="mobile"] body {
+  min-width: 0;
+}
+
+html[data-device="mobile"] .container {
+  padding: 0 16px;
+}
+
+html[data-device="mobile"] .menu-toggle {
+  display: grid;
+}
+
+html[data-device="mobile"] .nav-links {
+  position: fixed;
+  top: var(--nav-height);
+  left: 0;
+  right: 0;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  flex-direction: column;
+  align-items: stretch;
+  padding: 12px 20px 18px;
+  box-shadow: var(--shadow-md);
+  display: none;
+}
+
+html[data-device="mobile"] .nav-links.open {
+  display: flex;
+}
+
+html[data-device="mobile"] .nav-links a {
+  padding: 12px 14px;
+}
+
+html[data-device="mobile"] .hero-grid,
+html[data-device="mobile"] .contact-grid,
+html[data-device="mobile"] .builder-layout,
+html[data-device="mobile"] .resume-body,
+html[data-device="mobile"] .resume-paper.template-sidebar .resume-body,
+html[data-device="mobile"] .preview-scale .resume-body,
+html[data-device="mobile"] .cards-grid,
+html[data-device="mobile"] .cards-grid-3,
+html[data-device="mobile"] .form-row-2 {
+  grid-template-columns: 1fr;
+}
+
+html[data-device="mobile"] .stats-grid {
+  grid-template-columns: 1fr 1fr;
+}
+
+html[data-device="mobile"] .page-toolbar {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+html[data-device="mobile"] .toolbar-actions {
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+html[data-device="mobile"] .resume-header,
+html[data-device="mobile"] .resume-paper.template-classic .resume-header {
+  grid-template-columns: 1fr;
+  padding: 24px 18px;
+  text-align: center;
+}
+
+html[data-device="mobile"] .resume-photo,
+html[data-device="mobile"] .resume-paper.template-classic .resume-photo {
+  margin: 0 auto;
+  order: 0;
+}
+
+html[data-device="mobile"] .contact-strip {
+  justify-content: center;
+}
+
+html[data-device="mobile"] .resume-main,
+html[data-device="mobile"] .resume-side {
+  padding: 22px 18px;
+}
+
+html[data-device="mobile"] .resume-side,
+html[data-device="mobile"] .resume-paper.template-sidebar .resume-side {
+  border-left: none;
+  border-right: none;
+  border-top: 1px solid var(--border);
+  order: 0;
+}
+
+html[data-device="mobile"] .biodata-paper {
+  padding: 20px 14px;
+}
+
+html[data-device="mobile"] .biodata-top {
+  flex-direction: column-reverse;
+  text-align: center;
+}
+
+html[data-device="mobile"] .biodata-table th {
+  width: 42%;
+  font-size: 0.84rem;
+}
+
+html[data-device="mobile"] .biodata-table td {
+  font-size: 0.88rem;
+  word-break: break-word;
+}
+
+html[data-device="mobile"] .edu-table {
+  display: block;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (min-width: 721px) {
+  html[data-view-mode="mobile"] {
+    background: var(--surface-subtle);
+  }
+  html[data-view-mode="mobile"] body {
+    max-width: 430px;
+    margin: 0 auto;
+    box-shadow: var(--shadow-lg);
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+  }
+  html[data-view-mode="mobile"] .nav-links {
+    max-width: 430px;
+    margin: 0 auto;
+  }
+}
+
 @media print {
   @page {
     size: A4;
