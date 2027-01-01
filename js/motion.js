@@ -230,27 +230,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Optional Live Spline 3D Scene Embed (.splinecode URL)
-     ------------------------------------------------------------------------ */
-  function initSplineEmbed() {
-    var $slot = $("#spline-embed-slot");
-    if (!$slot.length || !window.ResumeStore) return;
-    var data = window.ResumeStore.loadData();
-    var url = data.splineUrl && String(data.splineUrl).trim();
-    if (!url || url.indexOf(".splinecode") === -1) return;
-
-    var script = document.createElement("script");
-    script.type = "module";
-    script.src = "https://unpkg.com/@splinetool/viewer@1.9.82/build/spline-viewer.js";
-    script.onload = function () {
-      $slot.html('<spline-viewer url="' + window.ResumeStore.escapeHtml(url) + '"></spline-viewer>').addClass("is-active");
-      $("#hero-canvas").hide();
-    };
-    document.head.appendChild(script);
-  }
-
-  /* ------------------------------------------------------------------------
-     4. 3D Perspective Tilt + Specular Glare on Portrait Card
+     3. 3D Perspective Tilt + Specular Glare on Portrait Card
      ------------------------------------------------------------------------ */
   function initTiltCards() {
     if (prefersReducedMotion) return;
@@ -385,7 +365,6 @@
   $(function () {
     initScrollProgress();
     initHeroCanvas();
-    initSplineEmbed();
     initTiltCards();
     initCardSpotlight();
     initTypewriter();

@@ -55,7 +55,6 @@
     $("#b-tools").val((state.tools || []).join(", "));
     $("#b-certs").val((state.certifications || []).join("\n"));
     $("#b-achievements").val((state.achievements || []).join("\n"));
-    $("#b-spline-url").val(state.splineUrl || "");
   }
 
   function renderEducationList() {
@@ -198,11 +197,6 @@
         .split("\n")
         .map(function (s) { return s.trim(); })
         .filter(Boolean);
-      scheduleSave();
-    });
-
-    $("#b-spline-url").on("input", function () {
-      state.splineUrl = $(this).val().trim();
       scheduleSave();
     });
 

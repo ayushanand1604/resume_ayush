@@ -13,8 +13,6 @@
   var DEFAULT_DATA = {
     isDemo: false,
     photo: "assets/profile.jpg",
-    splineUrl: "",
-    splineRefUrl: "https://app.spline.design/community/file/a38eafa0-2fa5-4630-983f-6940475adf5e",
     profile: {
       fullName: "AYUSH ANAND",
       headline: "Aspiring Software Engineer · B.Tech (5th Sem), Sir MVIT",
